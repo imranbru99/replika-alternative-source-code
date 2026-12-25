@@ -33,7 +33,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/play", Label: "Play", Icon: "play", Min: "viewer"}, {Href: "/app/diary", Label: "Diary", Icon: "book", Min: "viewer"}, {Href: "/app/memories", Label: "Memories", Icon: "brain", Min: "viewer"}, {Href: "/app/characters", Label: "My characters", Icon: "users", Min: "viewer"}, {Href: "/app/cast", Label: "Cast", Icon: "layers", Min: "viewer"}, {Href: "/app/helplines", Label: "Helplines", Icon: "help", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"messages": "messages"},
+	Metrics: map[string]string{"messages": "messages"},
+	Post: platform.Post{Title: "Good company, clearly made up", Summary: "Why an invented companion should never pretend.",
+		Body: "There is nothing wrong with enjoying a conversation with a character. People have done so with books for a long time. It becomes unkind when the character claims to miss you.\n\nGive a companion a hobby, a way of talking and a few opinions. Do not give it needs. You should be able to close the page for a month without feeling guilty.\n\nFigment has no streaks and no reproaches. It says that it is software, and it points to people when a conversation needs one."},
 	About:     []string{"A figment is something you made up. That is the point: you know it, and it can still be good company.", "Companion apps often earn more when people feel lonely. We left out everything that works that way: no streaks, no reproaches, no romance for sale."},
 	DocsIntro: "Talk to your own characters from other apps and read the shared cast.",
 }
