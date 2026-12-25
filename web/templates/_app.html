@@ -1,0 +1,8 @@
+{{define "extradocs"}}<h2>Talk to a character from your own app</h2><pre>curl {{.Base}}/api/v1/characters -H "Authorization: Bearer $API_KEY"
+
+curl -X POST {{.Base}}/api/v1/say \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"character": 1, "text": "I baked bread today"}'</pre><p>The answer contains <code>reply</code>, <code>engine</code> and <code>kind</code>. The kind is empty, <code>boundary</code> when romance or sexual content was declined, or <code>care</code> when the message suggested danger. In that case show the <code>helplines</code> of the answer to the person at once.</p><p>Characters and conversations belong to the person who created the key. Those of other people are not available over the API. The person has to confirm their age in the app first.</p>{{end}}
+{{define "helpcards"}}<div class="help-cards">{{range .}}<div><b>{{.name}}</b><span class="tel">{{.contact}}</span><small>{{.region}}{{with .hours}}, {{.}}{{end}}</small>{{with .url}}<a href="{{.}}" rel="noopener noreferrer" target="_blank">Website</a>{{end}}</div>{{else}}<div><b>Local emergency number</b><span>Ask the person who runs this workspace to add helplines.</span></div>{{end}}</div>{{end}}
+{{define "face"}}<img class="face" src="/avatar.svg?look={{.look}}" alt="Portrait of {{.name}}" width="240" height="240" loading="lazy">{{end}}
+{{define "none"}}<div class="nobody"><p>You have no character yet.</p><a class="btn" href="/app/choose">Choose a character</a></div>{{end}}
