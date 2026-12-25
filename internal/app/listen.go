@@ -50,7 +50,7 @@ func Suggest(s string) string {
 			if n < 2 && w == " and " {
 				continue // the words after “remember” are kept as they are
 			}
-			if i := strings.Index(strings.ToLower(out), w); i > 0 {
+			if i := foldIndex(out, w); i > 0 {
 				out = out[:i]
 			}
 		}
@@ -93,3 +93,17 @@ var rules = []struct {
 }
 
 var open = []string{"Tell me a little more about that.", "What part of this matters most to you?", "What would you say to a friend who told you this?", "And what would you like to happen next?", "What is the hardest bit?"}
+
+// foldIndex finds sub in s without regard to case and returns a position in s itself.
+// Lower-casing s first would move positions, because some letters change their length.
+func foldIndex(s, sub string) int {
+	for i := range s {
+		if len(s)-i < len(sub) {
+			break
+		}
+		if strings.EqualFold(s[i:i+len(sub)], sub) {
+			return i
+		}
+	}
+	return -1
+}
